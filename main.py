@@ -44,6 +44,7 @@ KEYS = {
     "gemini": os.environ.get("GEMINI_API_KEY", "").strip(),
     "openai": os.environ.get("OPENAI_API_KEY", "").strip(),
     "openrouter": os.environ.get("API_KEY", "").strip(),
+    "zelval": os.environ.get("ZELVAL_API_KEY", "").strip(),
 }
 
 ENV_NAMES = {
@@ -54,7 +55,7 @@ ENV_NAMES = {
     "itera": "ITERA_API_KEY", "vascoo": "VASCOO_API_KEY", "dahl": "DAHL_API_KEY",
     "zenmux": "ZENMUX_API_KEY", "ter": "TER_API_KEY", "bestllm": "BEST_API_KEY",
     "indo": "INDO_API_KEY", "bejo": "BEJO_API_KEY", "nocta": "NOCTA_API_KEY",
-    "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY", "openrouter": "API_KEY",
+    "gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY", "openrouter": "API_KEY", "zelval": "ZELVAL_API_KEY",
 }
 
 if not BOT_TOKEN:
@@ -87,6 +88,7 @@ BASE_URLS = {
     "bejo": "https://bejoxxx.tech/v1",
     "nocta": "https://nocta-digital.web.id/v1",
     "openrouter": "https://openrouter.ai/api/v1",
+    "zelval": "https://api.zelvaldigital.my.id/v1",
 }
 
 if KEYS.get("botkeep"):
@@ -467,6 +469,10 @@ FOLDER_CONFIG = {
     "dahl": {
         "prefix": "dahl_", "label": "DAHL INFERENCE", "limit": 12, "aliases": ["dahl"],
         "defaults": ["qwen-3.8-flash", "minimax", "llama-3.1-70b", "deepseek-coder"]
+    },
+    "zelval": {
+        "prefix": "zel_", "label": "ZELVAL AI", "limit": 12, "aliases": ["zelval", "zel"],
+        "defaults": ["deepseek-v4.1-flash-uncensored-abliterated"]
     },
 }
 
