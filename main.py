@@ -406,7 +406,7 @@ FOLDER_CONFIG = {
     },
     "alfnnn": {
         "prefix": "alf_", "label": "ALFNNN AI", "limit": 15, "aliases": ["alfnnn", "alf"],
-        "defaults": ["at/deepseek-v4.1-flash-free", "at/deepseek-v4.1-flash-1017"]
+        "defaults": ["at/deepseek-v4.1-flash-free", "at/deepseek-v4.1-flash-1017", "at/deepseek-v4.1-flash", "at/glm-5.3-flash", "at/deepseek-v4-pro-202606", "at/deepseek-v4-pro"]
     },
     "han": {
         "prefix": "han_", "label": "TOKENHAN AI", "limit": 12, "aliases": ["han", "tokenhan"],
