@@ -1,0 +1,30 @@
+#EXTM3U
+#PLAYLIST:CCTV Lalu Lintas Publik Indonesia (terverifikasi 2026-11-28)
+#EXTINF:-1 group-title="Jakarta",Bundaran HI · sisi Jl. Imam Bonjol (Jakarta Pusat · ujung selatan Jl. MH Thamrin, pulau jalan di mulut Jl. Imam Bonjol) - C01 · 1
+https://dki-jkt.balitower.co.id:7028/501844_JKP_DISHUB_JL.-MH.-THAMRIN-C01_CCTV-01/index.fmp4.m3u8
+#EXTINF:-1 group-title="Jakarta",Bundaran HI · sisi Jl. Imam Bonjol (Jakarta Pusat · ujung selatan Jl. MH Thamrin, pulau jalan di mulut Jl. Imam Bonjol) - C01 · 2
+https://dki-jkt.balitower.co.id:7028/501844_JKP_DISHUB_JL.-MH.-THAMRIN-C01_CCTV-02/index.fmp4.m3u8
+#EXTINF:-1 group-title="Jakarta",Bundaran HI · sisi Jl. Imam Bonjol (Jakarta Pusat · ujung selatan Jl. MH Thamrin, pulau jalan di mulut Jl. Imam Bonjol) - C02 · 1
+https://dki-jkt.balitower.co.id:7028/501941_JKP_SATPOLPP_JL.-MH.-THAMRIN-C02_CCTV-01/index.fmp4.m3u8
+#EXTINF:-1 group-title="Tol",Tol Akses Tanjung Priok · GT Koja Timur (Jalan tol · Hutama Karya) - Kamera
+https://pub2.hk-opt.com/LiveApp/streams/610831844814460955304790.m3u8
+#EXTINF:-1 group-title="Tol",Tol Akses Tanjung Priok · GT Semper I (Jalan tol · Hutama Karya) - Kamera
+https://pub2.hk-opt.com/LiveApp/streams/316164049687665625966374.m3u8
+#EXTINF:-1 group-title="Tol",Tol Serpong–Balaraja · KM 20+200 (Jalan tol · Trans Bumi Serbaraja) - Arah A
+https://info.serbaraja-tollroad.co.id:20443/LiveApp/streams/10563.m3u8
+#EXTINF:-1 group-title="Tol",Tol Serpong–Balaraja · KM 20+200 (Jalan tol · Trans Bumi Serbaraja) - Arah B
+https://info.serbaraja-tollroad.co.id:20443/LiveApp/streams/10564.m3u8
+#EXTINF:-1 group-title="Tol",Tol Kelapa Gading–Pulo Gebang · KM 28+600 (Jalan tol · Jakarta Tollroad Development) - Kamera
+https://camera.jtd.co.id/camera/share/tios/4/35/index.m3u8
+#EXTINF:-1 group-title="Tol",Tol Tangerang–Merak · Cikupa Entrance (Jalan tol · Marga Mandalasakti) - Kamera
+https://cctv.mms-corp.id/cikupa-entrance/index.m3u8
+#EXTINF:-1 group-title="Tol",Tol JORR W1 · KM 7+950 (Jalan tol · Jakarta Lingkar Baratsatu) - Arah B
+https://cctvjorrw1.com/KM/7+950B.m3u8
+#EXTINF:-1 group-title="Tol",Tol Cawang–Tanjung Priok–Pluit · Interchange Pluit KM 24+800 (Jalan tol · CMNP) - Kamera
+https://cctv.citramarga.com/hls/cam3-interchange-pluit/stream.m3u8
+#EXTINF:-1 group-title="Kota Lain",Jl. Kapten Muslihat · Alun-Alun Kota Bogor (Kota Bogor · depan Stasiun Bogor) - Kamera
+https://restreamer2.kotabogor.go.id/memfs/c07c1926-288c-46e4-a19c-9f51022edc5d.m3u8
+#EXTINF:-1 group-title="Kota Lain",Pasar Larangan (Sidoarjo) - Kamera
+https://smartcity.sidoarjokab.go.id/streams/jalan-pasarlarangan-fixed.m3u8
+#EXTINF:-1 group-title="Kota Lain",Pasar Krian (Sidoarjo) - Tengah
+https://smartcity.sidoarjokab.go.id/streams/jalan-pasar-krian-tengah-ptz.m3u8
