@@ -122,6 +122,10 @@ MODEL_HEALTH_CACHE = {}
 LAST_HEALTH_CHECK = 0
 CACHE_TTL = 300
 
+# Pollinations gratis: 1 gambar / 45 detik per IP (402 FREE_LIMIT kalau dilanggar)
+GAMBAR_JEDA_DETIK = 45
+GAMBAR_TERAKHIR = 0
+
 def edit_pesan_aman(text, chat_id, message_id, reply_markup=None, parse_mode=None):
     try:
         bot.edit_message_text(text, chat_id=chat_id, message_id=message_id, reply_markup=reply_markup, parse_mode=parse_mode)
@@ -950,10 +954,16 @@ def eksekusi_tunggal(kode_model, user_text, instruksi_khusus=None, chat_id=None)
         return False, alasan, nama_tampil
 
 def kerjakan_gambar(message, prompt_asli):
+    global GAMBAR_TERAKHIR
     bot.send_chat_action(message.chat.id, "upload_photo")
     msg_wait = bot.reply_to(message, f"🎨 <b>Flux Uncensored</b>\n⏳ Merender: <code>{html.escape(prompt_asli)}</code>...", parse_mode="HTML")
-    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_asli)}?model=flux&seed={random.randint(1, 9999999)}&nologo=true&enhance=true"
+    sisa = GAMBAR_JEDA_DETIK - (time.time() - GAMBAR_TERAKHIR)
+    if sisa > 0:
+        edit_pesan_aman(f"⏳ Limit gratis Pollinations: 1 gambar / {GAMBAR_JEDA_DETIK} detik.\nTunggu {int(sisa) + 1} detik lagi lalu kirim ulang.", message.chat.id, msg_wait.message_id)
+        return
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_asli)}?model=flux&seed={random.randint(1, 9999999)}&nologo=true&enhance=true&private=true"
     try:
+        GAMBAR_TERAKHIR = time.time()
         res = HTTP.get(url, timeout=60)
         if res.status_code == 200:
             bot.send_photo(message.chat.id, res.content, caption=f"🎨 <b>{html.escape(prompt_asli)}</b>\n⚡ <i>Flux Uncensored</i>", parse_mode="HTML")
@@ -961,6 +971,8 @@ def kerjakan_gambar(message, prompt_asli):
                 bot.delete_message(message.chat.id, msg_wait.message_id)
             except Exception:
                 pass
+        elif res.status_code == 402:
+            edit_pesan_aman(f"⏳ Limit gratis Pollinations tercapai (1 gambar / {GAMBAR_JEDA_DETIK} detik).\nTunggu sebentar lalu kirim ulang.", message.chat.id, msg_wait.message_id)
         else:
             edit_pesan_aman(f"🔴 Gagal membuat gambar (Kode {res.status_code}).", message.chat.id, msg_wait.message_id)
     except Exception as e:
@@ -1013,10 +1025,19 @@ def handle_start(message):
         f"• <code>/model alfnnn</code> — Buka folder Alfnnn AI\n"
         f"• <code>/history</code> — Kelola & lanjutkan proyek\n"
         f"• <code>/reset</code> — Arsipkan sesi & mulai topik baru\n"
-        f"• <code>/kuota</code> — Cek status server & API Key",
+        f"• <code>/kuota</code> — Cek status server & API Key\n"
+        f"• <code>/gambar</code> — Buat gambar (Flux, Pollinations)",
         parse_mode="HTML"
     )
     catat_pesan_ui(chat_id, msg)
+
+@bot.message_handler(commands=["gambar"])
+def handle_gambar(message):
+    prompt = re.sub(r"^/gambar(@\w+)?\s*", "", message.text or "", flags=re.IGNORECASE).strip()
+    if not prompt:
+        bot.reply_to(message, "🎨 <b>Pakai:</b> <code>/gambar deskripsi gambar</code>\nContoh: <code>/gambar brunette woman in red dress, portrait</code>", parse_mode="HTML")
+        return
+    kerjakan_gambar(message, prompt)
 
 @bot.message_handler(commands=["history", "riwayat"])
 def handle_view_history(message):
