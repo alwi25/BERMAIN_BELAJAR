@@ -1,0 +1,4 @@
+# 1 key per baris. Komentar setelah # diabaikan.
+# JANGAN commit file keys.txt yang asli.
+# hms-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA  # msk001@example.com
+# hms-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB  # msk002@example.com

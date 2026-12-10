@@ -1,0 +1,24 @@
+# 9Router systemd service — VPS
+# Pasang: sudo cp 9router.service /etc/systemd/system/9router.service
+#   lalu: sudo systemctl daemon-reload && sudo systemctl enable --now 9router
+#
+# PENTING: ganti User= di bawah dengan hasil `whoami` di VPS kamu.
+# Kalau install 9Router sebagai root, biarkan root. Kalau sebagai
+# user biasa, ganti ke nama user itu, supaya service membaca DB
+# ~/.9router yang sama dengan saat kamu menjalankan import-9router.py.
+
+[Unit]
+Description=9Router AI Model Router
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/9router -p 20128 -H 0.0.0.0 -n -l --skip-update
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
